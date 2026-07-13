@@ -1,4 +1,4 @@
-const CACHE = "caretracker-v16";
+const CACHE = "caretracker-v17";
 const ASSETS = ["index.html", "manifest.json", "icon-180.png", "icon-512.png", "user-guide.html", "tester-guide.html"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
