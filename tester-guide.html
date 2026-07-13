@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5B8A72">
+<title>CareTracker — Tester's Guide</title>
+<style>
+:root{
+  --green:#5B8A72; --green-dark:#3E6353; --green-deep:#2C4A3D;
+  --ink:#1B2A2E; --muted:#5F6F6A; --line:#DCE4DF; --bg:#F6F7F4;
+  --card:#FFFFFF; --tint:#EDF3EF; --amber:#B5762A; --do:#3E6353;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;font-size:17px;}
+.hero{background:linear-gradient(150deg,var(--green-deep),var(--green) 140%);color:#fff;padding:40px 22px 34px;}
+.hero-in{max-width:760px;margin:0 auto;}
+.brandrow{display:flex;align-items:center;gap:11px;}
+.logo{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(255,255,255,.25);}
+.brand{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:18px;}
+.eyebrow-h{font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;letter-spacing:5px;font-weight:700;opacity:.9;margin:26px 0 6px;}
+.hero h1{font-family:-apple-system,'Segoe UI',sans-serif;font-size:32px;font-weight:800;margin:0 0 12px;letter-spacing:-.5px;line-height:1.1;}
+.hero p{font-size:17px;opacity:.95;margin:0;max-width:34em;}
+.hero .ver{display:inline-block;margin-top:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 11px;font-family:-apple-system,'Segoe UI',sans-serif;font-size:13px;font-weight:700;}
+main{max-width:760px;margin:0 auto;padding:8px 22px 60px;}
+section{padding:26px 0;border-bottom:1px solid var(--line);}
+section:last-child{border-bottom:none;}
+.eyebrow{font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--green);font-weight:700;margin:0 0 6px;}
+h2{font-family:-apple-system,'Segoe UI',sans-serif;font-size:25px;margin:2px 0 12px;color:var(--green-deep);font-weight:700;letter-spacing:-.3px;}
+h3{font-family:-apple-system,'Segoe UI',sans-serif;font-size:18px;margin:22px 0 7px;color:var(--green-dark);font-weight:700;}
+p{margin:0 0 12px;}
+.lead{font-size:18px;color:#333;}
+.muted{color:var(--muted);}
+b,strong{color:var(--green-deep);}
+a{color:var(--green-dark);}
+
+/* quick start */
+.qs .row{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--line);}
+.qs .row:last-child{border-bottom:none;}
+.qs .n{font-family:-apple-system,'Segoe UI',sans-serif;font-weight:800;color:#fff;background:var(--green);min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.qs .st{font-family:-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:16px;margin-bottom:1px;}
+.qs .sd{font-size:15px;color:var(--muted);}
+
+/* platform blocks */
+.plat{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:14px 17px;margin:13px 0;}
+.plat h4{font-family:-apple-system,'Segoe UI',sans-serif;margin:0 0 7px;font-size:16px;color:var(--green-deep);}
+.plat ol,.plat ul{margin:0;padding-left:20px;}
+.plat li{font-size:15.5px;margin:4px 0;}
+.plat .alt{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic;}
+
+/* reference list */
+.reflist h3{margin-top:16px;}
+.reflist ul{margin:0 0 12px;padding-left:20px;}
+.reflist li{font-size:16px;margin:6px 0;}
+
+/* callouts */
+.note{border-radius:11px;padding:14px 17px;margin:15px 0;font-size:15.5px;}
+.note h5{font-family:-apple-system,'Segoe UI',sans-serif;margin:0 0 5px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;}
+.note p{margin:0;}
+.note.green{background:var(--tint);border:1px solid #CFE0D6;}
+.note.green h5{color:var(--green);}
+.note.sand{background:#FaF4E9;border:1px solid #EBDDBF;}
+.note.sand h5{color:var(--amber);}
+
+/* scenarios */
+.scen{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:14px 0;position:relative;}
+.tag{position:absolute;top:15px;right:15px;background:var(--green);color:#fff;font-family:-apple-system,'Segoe UI',sans-serif;font-size:13px;font-weight:800;padding:2px 10px;border-radius:6px;letter-spacing:.5px;}
+.scen-t{font-family:-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:17px;color:var(--green-deep);margin:0 0 10px;padding-right:52px;}
+.dl{display:flex;gap:10px;margin:7px 0;}
+.dl .lab{font-family:-apple-system,'Segoe UI',sans-serif;font-weight:800;font-size:11px;letter-spacing:.5px;padding:3px 9px;border-radius:5px;height:fit-content;flex-shrink:0;min-width:56px;text-align:center;}
+.dl.do .lab{background:#E7EFE9;color:var(--do);}
+.dl.expect .lab{background:#FaF4E9;color:var(--amber);}
+.dl .txt{font-size:15.5px;line-height:1.5;}
+
+/* checklist */
+.chk{background:var(--tint);border:1px solid #CFE0D6;border-radius:11px;padding:14px 18px;margin:15px 0;}
+.chk h4{font-family:-apple-system,'Segoe UI',sans-serif;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green);font-weight:700;margin:0 0 8px;}
+.chk ul{margin:0;padding-left:22px;}
+.chk li{font-size:15.5px;margin:6px 0;}
+ul.plain{padding-left:20px;}
+ul.plain li{margin:6px 0;font-size:16px;}
+
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:26px 22px 40px;font-family:-apple-system,'Segoe UI',sans-serif;}
+.foot .v{color:var(--green);font-weight:700;}
+</style></head><body>
+
+<div class="hero"><div class="hero-in">
+  <div class="brandrow"><div class="logo">🗓️</div><div class="brand">CareTracker</div></div>
+  <div class="eyebrow-h">TESTER'S&nbsp;GUIDE</div>
+  <h1>Help us get the rules right</h1>
+  <p>A guide for IHSS/WPCS-savvy testers. You know how the programs actually work — this walks you through what CareTracker should do so you can confirm it holds, and flag anything that doesn't.</p>
+  <span class="ver">App v1.0.16 · newappfeedback@gmail.com</span>
+</div></div>
+
+<main>
+
+<section>
+  <div class="eyebrow">Start here</div>
+  <h2>Quick start for testers</h2>
+  <p class="lead">Ten minutes to get set up and oriented. You don't need real data — make up a recipient and a couple of providers, then poke at the rules you know best.</p>
+  <div class="qs">
+    <div class="row"><span class="n">1</span><span><div class="st">Open the app &amp; install it</div><div class="sd">Open the link, then add CareTracker to your home screen or desktop so it works offline. Full steps are just below.</div></span></div>
+    <div class="row"><span class="n">2</span><span><div class="st">Set up a test recipient</div><div class="sd">In Settings, add a recipient with IHSS (283h monthly) and WPCS (160h monthly), then add two or three providers.</div></span></div>
+    <div class="row"><span class="n">3</span><span><div class="st">Log some hours</div><div class="sd">On the Calendar, tap days to enter hours, or use Distribute to spread a target across a week/period/month.</div></span></div>
+    <div class="row"><span class="n">4</span><span><div class="st">Check it against what you know</div><div class="sd">Watch the caps, the Totals breakdowns, overtime, sick time, and locking. Do the numbers and blocks match the real rules?</div></span></div>
+    <div class="row"><span class="n">5</span><span><div class="st">Report anything off</div><div class="sd">Use the Send feedback button (Help tab) — it auto-fills the app version. Or email newappfeedback@gmail.com.</div></span></div>
+  </div>
+  <div class="note sand"><h5>What we most want to know</h5><p>You're the domain experts. The single most valuable feedback is: "the app allowed/blocked something the real program wouldn't," or "this number is calculated wrong." Edge cases around weeks that cross months, overtime, and sick-time qualifying are where bugs hide.</p></div>
+  <div class="note green"><h5>Two things to know before you start</h5><p>Your data is local and private — it lives only in your browser, nobody else sees it. It also won't sync between devices. Test freely — make a mess, it only affects your copy. Export a backup (Settings) if you want to keep a test setup.</p></div>
+</section>
+
+<section>
+  <div class="eyebrow">Setup</div>
+  <h2>Installing CareTracker</h2>
+  <p class="lead">CareTracker installs like a normal app on any device — its own icon, full-screen, and offline once it's on. It's the same app everywhere; only your data stays separate on each device (move it with a backup file).</p>
+  <div class="plat">
+    <h4>📱 iPhone &amp; iPad — Safari</h4>
+    <ol>
+      <li>Open the CareTracker link in <b>Safari</b>.</li>
+      <li>Tap the <b>Share</b> button (the square with an up-arrow).</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      <li>Launch it from the new icon — full-screen, no browser bar.</li>
+    </ol>
+  </div>
+  <div class="plat">
+    <h4>🤖 Android — Chrome</h4>
+    <ol>
+      <li>Open the link in <b>Chrome</b>.</li>
+      <li>Tap the <b>⋮</b> menu (top-right).</li>
+      <li>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then confirm.</li>
+      <li>Launch it from the new icon on your home screen.</li>
+    </ol>
+    <p class="alt">Other Android browsers (Samsung Internet, Edge) work too — look for "Add to Home screen" in their menus.</p>
+  </div>
+  <div class="plat">
+    <h4>🪟 Windows — Chrome or Edge</h4>
+    <ol>
+      <li>Open the link in <b>Chrome</b> or <b>Edge</b>.</li>
+      <li>Click the <b>install icon</b> in the address bar (a small screen with a down-arrow). Or use the menu: <b>Cast, save, and share → Install page as app</b> (Chrome), or <b>Apps → Install this site as an app</b> (Edge).</li>
+      <li>Click <b>Install</b>. It gets its own window and a Start-menu entry.</li>
+    </ol>
+  </div>
+  <div class="plat">
+    <h4>💻 Mac — Chrome, Edge, or Safari</h4>
+    <ul>
+      <li><b>Chrome / Edge:</b> open the link, then the <b>install icon</b> in the address bar → <b>Install</b>.</li>
+      <li><b>Safari:</b> open the link, then <b>File → Add to Dock</b>. It appears in Launchpad and the Dock.</li>
+    </ul>
+  </div>
+  <div class="note sand"><h5>One app, separate data per device</h5><p>Installing on a computer creates a fresh, empty CareTracker — it doesn't see your phone's data. To carry a test setup across, export a backup on one device and restore it on the other. Always install from the same link.</p></div>
+</section>
+
+<section class="reflist">
+  <div class="eyebrow">Reference</div>
+  <h2>The rules the app should enforce</h2>
+  <p class="lead">Here's CareTracker's understanding of the rules. If any of these is wrong for how IHSS/WPCS actually work, that itself is the most important feedback you can give.</p>
+  <h3>Caps</h3>
+  <ul>
+    <li>Monthly is the only cap you set; pay-period (÷2) and weekly (÷4) derive from it.</li>
+    <li>Weekly and monthly are hard caps (block distribution, flag red). Pay-period is a target unless you toggle it on during a distribute.</li>
+    <li>Caps are shared across all providers on a program (e.g. IHSS 283h is the recipient's total, however many providers split it).</li>
+    <li>Provider workweek cap is person-level across all their recipients (single-recipient provider: 70h 45m/week).</li>
+  </ul>
+  <h3>Pay periods, weeks &amp; overtime</h3>
+  <ul>
+    <li>Pay periods: 1st–15th and 16th–end.</li>
+    <li>Weeks are Sunday–Saturday, always full calendar weeks — even across a month boundary.</li>
+    <li>Overtime is hours over 40 in a full Sun–Sat week, counted across month boundaries.</li>
+  </ul>
+  <h3>Sick time</h3>
+  <ul>
+    <li>40h/year balance per provider; the sick year runs July–June and the balance resets each July.</li>
+    <li>Accrual: earns the 40h after 100h worked, lifetime — permanent once reached.</li>
+    <li>Usage gate: after accruing, sick time can only be used once the provider works 200h more (300h total) or 60 calendar days pass from the accrual date — whichever comes first.</li>
+    <li>Sick never counts against work caps; worked + sick on a day can't exceed 24h.</li>
+  </ul>
+  <h3>Locking</h3>
+  <ul>
+    <li>IHSS and WPCS lock independently per pay period.</li>
+    <li>A locked program: worked hours frozen, auto-distribute skips it, but sick time can still be added.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow">Test scenarios</div>
+  <h2>Things to try</h2>
+  <p class="lead">Each scenario names the rule, gives you steps, and states the expected result. Where the app does something different, note it and send feedback with the scenario number.</p>
+
+  <div class="scen"><span class="tag">T1</span><div class="scen-t">Weekly cap is a hard limit</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">On the Calendar, log more than 70h 45m to one provider across a single Sun–Sat week for IHSS.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">The week outlines in red with an "over by" amount, and a banner names the recipient as over cap. Auto-distribute won't push a week past this cap.</span></div></div>
+
+  <div class="scen"><span class="tag">T2</span><div class="scen-t">Caps shared across providers</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Assign two providers to the same program and log hours to both in one month.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Their hours count against the same monthly cap (e.g. WPCS 160h total across Jeff + Genevieve), not 160h each.</span></div></div>
+
+  <div class="scen"><span class="tag">T3</span><div class="scen-t">Auto-distribute respects caps &amp; availability</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Use Distribute with a target larger than the remaining room; try "Skip weekends" and set a provider's preferred daily maximums in Settings.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Hours spread evenly, never exceed weekly/monthly caps, skip weekends when chosen, and honor each weekday's preferred max. If not all fit, it tells you how much fit and how much didn't (naming the binding cap) — it never silently does nothing.</span></div></div>
+
+  <div class="scen"><span class="tag">T4</span><div class="scen-t">Straddle week — distribution</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Take a week that crosses a month boundary (e.g. Jun 28–Jul 4). Fill one month's side near its cap, then distribute into that week.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Each day is limited by its own month's remaining room. A full June should not block placing hours on the July days of the same week.</span></div></div>
+
+  <div class="scen"><span class="tag">T5</span><div class="scen-t">Straddle week — overtime</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Give a provider hours on both sides of a month-crossing week so the full week exceeds 40h. Check the weekly line on Totals.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Overtime is figured from the full Sun–Sat week (both months), not just the part in the viewed month. The row notes the full-week total, e.g. (full wk 58h 30m).</span></div></div>
+
+  <div class="scen"><span class="tag">T6</span><div class="scen-t">Pay-period target as an optional cap</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Fill one week of a pay period heavily, then distribute more into the same period with "Respect pay-period target" turned on.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">The half-month stays at or under its target (monthly ÷ 2), so hours don't front-load. With the toggle off, distribution can fill past the target (up to the hard weekly/monthly caps).</span></div></div>
+
+  <div class="scen"><span class="tag">T7</span><div class="scen-t">Sick time &amp; the 24h day</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">On one day, log worked hours and sick hours for the same provider (someone who left early sick). Try to push worked + sick over 24h.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Both coexist; sick doesn't count against work caps. Worked + sick is blocked above 24h (exactly 24 is allowed).</span></div></div>
+
+  <div class="scen"><span class="tag">T8</span><div class="scen-t">Sick accrual is lifetime &amp; permanent</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Check a provider who hasn't hit 100h. Note their "to accrue" amount, add hours across a July boundary, and re-check.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">The "to accrue" number counts lifetime hours and keeps decreasing across the year boundary (it does not reset each July). Once 100h lifetime is reached, they've accrued permanently.</span></div></div>
+
+  <div class="scen"><span class="tag">T8b</span><div class="scen-t">Sick usage gate (200h / 60 days, whichever first)</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Take a provider who just reached 100h. Immediately try to log sick time. Then test the two ways to clear the gate: (a) add hours until they reach 300h total, or (b) advance to a date 60+ days after they hit 100h.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Right after accruing, sick time is blocked with a message that they're accrued but not usable yet (naming what's left — hours to go or days to wait). It becomes usable as soon as either 300h total is reached or 60 days pass since accrual — whichever happens first. Totals shows three states: "X to accrue" → "Accrued · not usable yet" → "Usable."</span></div></div>
+
+  <div class="scen"><span class="tag">T9</span><div class="scen-t">Sick balance resets in July</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Log sick time in June, then view the sick balance for a date in the new sick year (July onward).</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">The 40h balance resets on July 1 (separate from accrual, which does not reset).</span></div></div>
+
+  <div class="scen"><span class="tag">T10</span><div class="scen-t">Independent IHSS / WPCS locking</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">On Totals, Submit &amp; lock IHSS for a pay period but leave WPCS unlocked. Then try to edit worked hours for an IHSS provider and a WPCS provider on a day in that period.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">IHSS edits are blocked (with a message); WPCS edits still work. Locking WPCS too then freezes it. Sick time can still be added to a locked program.</span></div></div>
+
+  <div class="scen"><span class="tag">T11</span><div class="scen-t">Locked periods &amp; auto-distribute</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Lock a program's pay period, then run auto-distribute over a span that includes those days.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Distribution skips the locked days entirely — no hours bleed back into a submitted period.</span></div></div>
+
+  <div class="scen"><span class="tag">T12</span><div class="scen-t">Marking someone away</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">On a day with hours, mark a provider Away. Watch the editor, then try the rescue prompt (spread across their week / reassign). Also try Cancel.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Away clears their hours in the editor only (calendar unchanged until Save); Cancel backs out cleanly. The rescue options move the freed hours correctly, respecting caps and skipping away/locked days.</span></div></div>
+
+  <div class="scen"><span class="tag">T13</span><div class="scen-t">Remaining hours &amp; totals</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Across the Calendar cap chips, the day editor, and the Totals page, compare the "left" figures to your own math.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Remaining = cap − used, at the monthly and weekly levels. Totals' by-provider view should expand to pay-period split, then weeks with Regular/OT lines.</span></div></div>
+
+  <div class="scen"><span class="tag">T14</span><div class="scen-t">Backup &amp; restore round-trip</div>
+    <div class="dl do"><span class="lab">DO</span><span class="txt">Export a backup, change some data, then restore the backup file.</span></div>
+    <div class="dl expect"><span class="lab">EXPECT</span><span class="txt">Restore returns everything to the backed-up state exactly. (Good to confirm before trusting it on a real device.)</span></div></div>
+</section>
+
+<section>
+  <div class="eyebrow">Wrapping up</div>
+  <h2>How to report what you find</h2>
+  <p>Clear reports help enormously. When something looks wrong, the more of this you can include, the faster it gets fixed.</p>
+  <ul class="plain">
+    <li>Which scenario or screen (e.g. "T5 straddle-week overtime," or "Totals, by provider").</li>
+    <li>What you did — the hours/dates/providers involved, enough to reproduce it.</li>
+    <li>What you expected vs. what happened — ideally with the real-program rule it should follow.</li>
+    <li>A screenshot if you can.</li>
+    <li>The app version — shown on Help and Settings (e.g. v1.0.16). The Send feedback button fills this in for you.</li>
+  </ul>
+  <div class="note sand"><h5>Fastest path</h5><p>Open the Help tab and tap Send feedback. It opens an email to newappfeedback@gmail.com with the version pre-filled — just describe what you found and attach a screenshot.</p></div>
+  <div class="chk">
+    <h4>Quick checklist</h4>
+    <ul>
+      <li>Caps enforce and share correctly (T1, T2)</li>
+      <li>Auto-distribute behaves and reports honestly (T3)</li>
+      <li>Straddle weeks: distribution and overtime (T4, T5)</li>
+      <li>Pay-period target toggle (T6)</li>
+      <li>Sick time: 24h limit, accrual, usage gate, July reset (T7, T8, T8b, T9)</li>
+      <li>Independent IHSS/WPCS locking + distribute skip (T10, T11)</li>
+      <li>Away + rescue prompt, Cancel safety (T12)</li>
+      <li>Remaining-hours math and totals (T13)</li>
+      <li>Backup &amp; restore round-trip (T14)</li>
+    </ul>
+  </div>
+  <p class="muted" style="text-align:center;">Thank you for lending your expertise. It genuinely makes the app better for every family who uses it.</p>
+</section>
+
+</main>
+
+<div class="foot">
+  CareTracker Tester's Guide<br>
+  <span class="v">App v1.0.16</span> · newappfeedback@gmail.com
+</div>
+
+</body></html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5B8A72">
+<title>CareTracker — User Guide</title>
+<style>
+:root{
+  --green:#5B8A72; --green-dark:#3E6353; --green-deep:#2C4A3D;
+  --ink:#1B2A2E; --muted:#5F6F6A; --line:#DCE4DF; --bg:#F6F7F4;
+  --card:#FFFFFF; --tint:#EDF3EF; --amber:#B5762A;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;font-size:17px;}
+.hero{background:linear-gradient(150deg,var(--green-deep),var(--green) 140%);color:#fff;padding:40px 22px 34px;}
+.hero-in{max-width:760px;margin:0 auto;}
+.brandrow{display:flex;align-items:center;gap:11px;}
+.logo{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(255,255,255,.25);}
+.brand{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:18px;}
+.eyebrow-h{font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;letter-spacing:5px;font-weight:700;opacity:.9;margin:26px 0 6px;}
+.hero h1{font-family:-apple-system,'Segoe UI',sans-serif;font-size:34px;font-weight:800;margin:0 0 12px;letter-spacing:-.5px;line-height:1.08;}
+.hero p{font-size:17px;opacity:.95;margin:0;max-width:34em;}
+.hero .ver{display:inline-block;margin-top:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 11px;font-family:-apple-system,'Segoe UI',sans-serif;font-size:13px;font-weight:700;}
+main{max-width:760px;margin:0 auto;padding:8px 22px 60px;}
+section{padding:26px 0;border-bottom:1px solid var(--line);}
+section:last-child{border-bottom:none;}
+.eyebrow{font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--green);font-weight:700;margin:0 0 6px;}
+h2{font-family:-apple-system,'Segoe UI',sans-serif;font-size:26px;margin:2px 0 12px;color:var(--green-deep);font-weight:700;letter-spacing:-.3px;}
+h3{font-family:-apple-system,'Segoe UI',sans-serif;font-size:18px;margin:22px 0 7px;color:var(--green-dark);font-weight:700;}
+p{margin:0 0 12px;}
+.lead{font-size:18px;color:#333;}
+.muted{color:var(--muted);}
+b,strong{color:var(--green-deep);}
+a{color:var(--green-dark);}
+
+/* TOC */
+.toc{list-style:none;padding:0;margin:6px 0 0;}
+.toc li{border-bottom:1px solid var(--line);}
+.toc a{display:flex;gap:13px;align-items:baseline;padding:12px 4px;text-decoration:none;color:var(--ink);}
+.toc .n{font-family:-apple-system,'Segoe UI',sans-serif;font-weight:800;color:var(--green);font-size:17px;min-width:22px;}
+.toc .t{font-family:-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:16px;}
+.toc .d{display:block;color:var(--muted);font-size:14px;font-weight:400;font-family:Georgia,serif;}
+
+/* feature cards */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+@media(max-width:520px){.feat-grid{grid-template-columns:1fr;}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;}
+.feat .ic{font-size:22px;}
+.feat h4{font-family:-apple-system,'Segoe UI',sans-serif;margin:7px 0 4px;font-size:16px;color:var(--green-deep);}
+.feat p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5;}
+
+/* platform blocks */
+.plat{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:14px 17px;margin:13px 0;}
+.plat h4{font-family:-apple-system,'Segoe UI',sans-serif;margin:0 0 7px;font-size:16px;color:var(--green-deep);}
+.plat ol,.plat ul{margin:0;padding-left:20px;}
+.plat li{font-size:15.5px;margin:4px 0;}
+.plat .alt{font-size:14px;color:var(--muted);margin:8px 0 0;font-style:italic;}
+
+/* definition tables → cards on mobile */
+.deftable{width:100%;border-collapse:collapse;margin:10px 0;}
+.deftable td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15.5px;}
+.deftable td.k{font-family:-apple-system,'Segoe UI',sans-serif;font-weight:700;color:var(--green-dark);width:38%;}
+@media(max-width:520px){
+  .deftable,.deftable tbody,.deftable tr,.deftable td{display:block;width:100%;}
+  .deftable td{border-bottom:none;padding:2px 0;}
+  .deftable tr{border-bottom:1px solid var(--line);padding:10px 0;}
+  .deftable td.k{width:100%;margin-bottom:2px;}
+}
+.badge{display:inline-block;font-family:-apple-system,'Segoe UI',sans-serif;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:5px;margin-left:7px;vertical-align:2px;}
+.badge.hard{background:#F3E4E1;color:#9A3B27;}
+.badge.opt{background:var(--tint);color:var(--green-dark);}
+
+/* callouts */
+.note{border-radius:11px;padding:14px 17px;margin:15px 0;font-size:15.5px;}
+.note h5{font-family:-apple-system,'Segoe UI',sans-serif;margin:0 0 5px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;}
+.note p{margin:0;}
+.note.green{background:var(--tint);border:1px solid #CFE0D6;}
+.note.green h5{color:var(--green);}
+.note.sand{background:#FaF4E9;border:1px solid #EBDDBF;}
+.note.sand h5{color:var(--amber);}
+
+/* steps */
+.steps{margin:14px 0;}
+.step{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--line);}
+.step:last-child{border-bottom:none;}
+.step .n{font-family:-apple-system,'Segoe UI',sans-serif;font-weight:800;color:#fff;background:var(--green);min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.step .st{font-family:-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:16px;margin-bottom:1px;}
+.step .sd{font-size:15px;color:var(--muted);}
+ul.plain{padding-left:20px;}
+ul.plain li{margin:6px 0;font-size:16px;}
+
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:26px 22px 40px;font-family:-apple-system,'Segoe UI',sans-serif;}
+.foot .v{color:var(--green);font-weight:700;}
+.backlink{display:inline-block;margin-top:8px;font-size:14px;}
+</style></head><body>
+
+<div class="hero"><div class="hero-in">
+  <div class="brandrow"><div class="logo">🗓️</div><div class="brand">CareTracker</div></div>
+  <div class="eyebrow-h">USER&nbsp;GUIDE</div>
+  <h1>CareTracker User Guide</h1>
+  <p>A calm, careful way to track caregiving hours, caps, sick time, and provider schedules for California's IHSS and WPCS programs.</p>
+  <span class="ver">App v1.0.16</span>
+</div></div>
+
+<main>
+
+<section>
+  <div class="eyebrow">Getting oriented</div>
+  <h2>What CareTracker does</h2>
+  <p class="lead">CareTracker turns the monthly juggle of caregiving hours into something you can see at a glance. It keeps every provider's hours inside the right caps, spreads planned hours across days for you, tracks sick time and overtime, and locks a pay period once you've submitted it — so nothing shifts by accident.</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="ic">📅</div><h4>Calendar</h4><p>Log hours per provider per day. See caps, remaining hours, and over-cap weeks at a glance.</p></div>
+    <div class="feat"><div class="ic">📊</div><h4>Totals</h4><p>Review by program and provider, with pay-period and weekly breakdowns, overtime, and sick balances.</p></div>
+    <div class="feat"><div class="ic">⚙️</div><h4>Settings</h4><p>Manage recipients, providers, caps, availability, backups, and restore points.</p></div>
+    <div class="feat"><div class="ic">📖</div><h4>Help</h4><p>The built-in guide and a one-tap feedback link — so anyone you share the app with has the instructions on hand.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Inside this guide</div>
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><a href="#install"><span class="n">1</span><span><span class="t">Installing CareTracker</span><span class="d">Putting it on your phone, tablet, or computer</span></span></a></li>
+    <li><a href="#core"><span class="n">2</span><span><span class="t">Core concepts &amp; the rules it follows</span><span class="d">Caps, pay periods, weeks, and how they stack</span></span></a></li>
+    <li><a href="#calendar"><span class="n">3</span><span><span class="t">The Calendar tab</span><span class="d">Logging hours, marking away, reading the caps</span></span></a></li>
+    <li><a href="#distribute"><span class="n">4</span><span><span class="t">Auto-distribute</span><span class="d">Spreading a target across a week, period, or month</span></span></a></li>
+    <li><a href="#totals"><span class="n">5</span><span><span class="t">The Totals tab</span><span class="d">Reading breakdowns, overtime, and remaining hours</span></span></a></li>
+    <li><a href="#sick"><span class="n">6</span><span><span class="t">Sick time</span><span class="d">Accruing, using, and the yearly balance</span></span></a></li>
+    <li><a href="#lock"><span class="n">7</span><span><span class="t">Submit &amp; lock pay periods</span><span class="d">Freezing submitted timesheets and supplementals</span></span></a></li>
+    <li><a href="#backup"><span class="n">8</span><span><span class="t">Backups &amp; keeping your data safe</span><span class="d">Exporting, restoring, and auto-backup</span></span></a></li>
+  </ul>
+</section>
+
+<section id="install">
+  <div class="eyebrow">Section 1</div>
+  <h2>Installing CareTracker</h2>
+  <p class="lead">CareTracker installs like a normal app on any device — its own icon, full-screen, and fully offline once it's on. It's the same app everywhere; only your data stays separate on each device.</p>
+
+  <div class="plat">
+    <h4>📱 iPhone &amp; iPad — Safari</h4>
+    <ol>
+      <li>Open the CareTracker link in <b>Safari</b>.</li>
+      <li>Tap the <b>Share</b> button (the square with an up-arrow).</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      <li>Launch it from the new icon — it opens full-screen, with no browser bar.</li>
+    </ol>
+  </div>
+  <div class="plat">
+    <h4>🤖 Android — Chrome</h4>
+    <ol>
+      <li>Open the link in <b>Chrome</b>.</li>
+      <li>Tap the <b>⋮</b> menu (top-right).</li>
+      <li>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then confirm.</li>
+      <li>Launch it from the new icon on your home screen.</li>
+    </ol>
+    <p class="alt">Other Android browsers (Samsung Internet, Edge) work too — look for "Add to Home screen" in their menus.</p>
+  </div>
+  <div class="plat">
+    <h4>🪟 Windows — Chrome or Edge</h4>
+    <ol>
+      <li>Open the link in <b>Chrome</b> or <b>Edge</b>.</li>
+      <li>Click the <b>install icon</b> in the address bar (a small screen with a down-arrow). Or use the menu: <b>Cast, save, and share → Install page as app</b> (Chrome), or <b>Apps → Install this site as an app</b> (Edge).</li>
+      <li>Click <b>Install</b>. CareTracker gets its own window and a Start-menu entry.</li>
+    </ol>
+  </div>
+  <div class="plat">
+    <h4>💻 Mac — Chrome, Edge, or Safari</h4>
+    <ul>
+      <li><b>Chrome / Edge:</b> open the link, then click the <b>install icon</b> in the address bar → <b>Install</b>.</li>
+      <li><b>Safari:</b> open the link, then <b>File → Add to Dock</b>. It appears in Launchpad and the Dock.</li>
+    </ul>
+  </div>
+  <div class="note sand">
+    <h5>One app, separate data per device</h5>
+    <p>Installing on a computer creates a fresh, empty CareTracker — it doesn't see your phone's hours. To carry data over, export a backup on the first device and restore it on the new one (see Section 8). Always install from the same link, so updates and your data stay together.</p>
+  </div>
+</section>
+
+<section id="core">
+  <div class="eyebrow">Section 2</div>
+  <h2>Core concepts &amp; the rules</h2>
+  <p class="lead">CareTracker tracks hours for one or more recipients (the people receiving care), each with one or more programs (IHSS or WPCS), worked by one or more providers. A handful of caps keep everything compliant.</p>
+  <h3>The cap stack</h3>
+  <p>Every program has a monthly cap. The pay-period and weekly figures are derived from it automatically — you only ever edit the monthly number.</p>
+  <table class="deftable"><tbody>
+    <tr><td class="k">Monthly cap</td><td>The one figure you set per program. Everything else derives from it.<span class="badge hard">Hard cap</span></td></tr>
+    <tr><td class="k">Pay-period target</td><td>Monthly ÷ 2. A target for reference — not enforced unless you turn on the pay-period toggle when distributing.</td></tr>
+    <tr><td class="k">Weekly cap</td><td>Monthly ÷ 4. A hard cap — weeks over it turn red.<span class="badge hard">Hard cap</span></td></tr>
+    <tr><td class="k">Provider workweek</td><td>A person-level limit across all their recipients (e.g. 70h 45m/week for a single-recipient provider).</td></tr>
+  </tbody></table>
+  <div class="note green"><h5>Example — IHSS</h5><p>A 283h monthly cap becomes a 141h 30m pay-period target and a 70h 45m weekly cap, automatically. Change the 283 and all three update together.</p></div>
+  <h3>Pay periods &amp; weeks</h3>
+  <p>Pay periods split each month in two: the 1st–15th and the 16th–end. Weeks run Sunday–Saturday and are always counted as full calendar weeks — even when a week straddles the end of one month and the start of the next. When a week crosses a boundary, caps and overtime are measured on the whole Sun–Sat week, not just the part inside the current month.</p>
+  <div class="note sand"><h5>Hard caps vs. targets</h5><p>The weekly and monthly caps are firm — CareTracker won't auto-distribute past them, and it flags them in red when exceeded. The pay-period figure is a target for reference, so short months (like February) can still be adjusted freely. You can optionally make the pay-period target act as a cap during any single distribution.</p></div>
+  <h3>Overtime</h3>
+  <p>Overtime follows the standard rule: any hours over 40 in a full Sun–Saturday week are overtime. Because it's measured on the whole week, a week that straddles two months still counts every hour worked in that week.</p>
+</section>
+
+<section id="calendar">
+  <div class="eyebrow">Section 3</div>
+  <h2>The Calendar tab</h2>
+  <p class="lead">The calendar is home base. Each day shows the hours logged per provider, colour-coded so you can scan a month quickly. The chips across the top show each program's cap and how much room is left.</p>
+  <h3>Logging hours for a day</h3>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span><div class="st">Tap any day</div><div class="sd">The day editor opens, with a row for each provider.</div></span></div>
+    <div class="step"><span class="n">2</span><span><div class="st">Enter worked hours</div><div class="sd">Type hours and minutes for each provider who worked that day.</div></span></div>
+    <div class="step"><span class="n">3</span><span><div class="st">Add sick time if needed</div><div class="sd">Sick has its own field — it never counts against work caps. (See Section 6.)</div></span></div>
+    <div class="step"><span class="n">4</span><span><div class="st">Tap Save day</div><div class="sd">Or tap Cancel to discard — nothing changes on the calendar until you save.</div></span></div>
+  </div>
+  <div class="note green"><h5>Remaining hours, everywhere</h5><p>You never have to do the subtraction yourself. The calendar's cap chips show · Xh left, and each provider row in the day editor shows how much program room is left this month and how much workweek room they have this week.</p></div>
+  <h3>Marking someone away</h3>
+  <p>When a provider needs a day off, open that day and tap Away for them. This clears their worked hours in the editor (the calendar stays untouched until you Save), and the day becomes off-limits to auto-distribute.</p>
+  <div class="note sand"><h5>The rescue prompt</h5><p>If marking someone away frees up hours, CareTracker offers to move them: spread them across that provider's other days that week, or reassign them to another provider on the same day. Or dismiss it and handle it yourself. Everything applies when you tap Save, so Cancel always backs you out cleanly.</p></div>
+  <h3>Reading the colours</h3>
+  <p>Each provider has their own colour, shown as a band on days they worked.</p>
+  <ul class="plain">
+    <li>Weeks that exceed a cap are outlined in <b>red</b>, with an "over by" label so you know how much to trim.</li>
+    <li>A red banner names any recipient whose weeks or months are over cap.</li>
+  </ul>
+</section>
+
+<section id="distribute">
+  <div class="eyebrow">Section 4</div>
+  <h2>Auto-distribute</h2>
+  <p class="lead">Rather than typing hours into every day, tell CareTracker a total and it spreads the hours evenly across a week, pay period, or month — respecting every cap, each provider's preferred daily maximums, and any days marked away or locked.</p>
+  <h3>How to distribute</h3>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span><div class="st">Open Distribute</div><div class="sd">Choose the provider you're scheduling.</div></span></div>
+    <div class="step"><span class="n">2</span><span><div class="st">Pick the span</div><div class="sd">A week, a pay period, or a month — then pick any date inside it.</div></span></div>
+    <div class="step"><span class="n">3</span><span><div class="st">Set the target total</div><div class="sd">Type the hours to distribute, or tap "Use weekly cap" to fill to the limit.</div></span></div>
+    <div class="step"><span class="n">4</span><span><div class="st">Tap Distribute</div><div class="sd">Hours are spread evenly, filling each week up to its cap.</div></span></div>
+  </div>
+  <h3>The options</h3>
+  <table class="deftable"><tbody>
+    <tr><td class="k">Skip weekends</td><td>Keep Saturday and Sunday empty and spread across weekdays only.</td></tr>
+    <tr><td class="k">Replace existing</td><td>Overwrite hours already on those days instead of adding to them.</td></tr>
+    <tr><td class="k">Respect pay-period target</td><td>Keep each half-month at or under its target so hours don't front-load. Off by default.<span class="badge opt">Optional cap</span></td></tr>
+  </tbody></table>
+  <div class="note green"><h5>Preferred hours per day</h5><p>Each provider has a preferred maximum for each weekday (set in Settings, in decimal hours — 5.75 means 5h 45m). Auto-distribute uses these to shape the spread, so a provider who does short weekdays and long weekends gets a schedule that looks like their real availability.</p></div>
+  <div class="note sand"><h5>When not everything fits</h5><p>If your target can't fully fit under the caps, CareTracker places what it can and tells you exactly how much fit and how much didn't — naming whether the weekly or monthly cap was the limit. It never silently does nothing. A week that crosses into a new month is handled correctly: each day is limited by its own month's remaining room, and days inside a locked pay period are skipped entirely.</p></div>
+</section>
+
+<section id="totals">
+  <div class="eyebrow">Section 5</div>
+  <h2>The Totals tab</h2>
+  <p class="lead">Totals is where you review before you submit. It summarises the month by program and by provider, with the detail you need to check a timesheet — pay-period splits, weekly breakdowns, overtime, and remaining hours.</p>
+  <h3>Navigating months</h3>
+  <p>Use the ‹ month › arrows at the top to move between neighbouring months. Totals and the Calendar share the same month, so moving here also moves the calendar — and vice versa. They always stay in sync.</p>
+  <h3>By program</h3>
+  <p>For each program you'll see the month total against its cap, with · Xh left, then each pay period, then a week-by-week breakdown. Weeks over the weekly cap are flagged in red with how much they're over, and each week shows the hours remaining to the weekly cap.</p>
+  <h3>By provider</h3>
+  <ul class="plain">
+    <li>The collapsed row shows their month total (and monthly workweek cap, where one applies).</li>
+    <li>Expanded, you see the pay-period split (1–15 and 16–end), then each week.</li>
+    <li>Each week has a second line showing Regular and Overtime hours, split at 40h for that full Sun–Sat week.</li>
+  </ul>
+  <div class="note green"><h5>Overtime across a boundary</h5><p>When a week straddles two months, the row shows the hours that fall in the month you're viewing, plus a note like (full wk 58h 30m) — and the overtime is calculated from that full-week total. So a week split across June and July still shows the correct overtime.</p></div>
+</section>
+
+<section id="sick">
+  <div class="eyebrow">Section 6</div>
+  <h2>Sick time</h2>
+  <p class="lead">Sick hours are tracked entirely separately from worked hours — they never count against work caps — and they draw down a yearly balance that resets each July.</p>
+  <table class="deftable"><tbody>
+    <tr><td class="k">Yearly balance</td><td>40h per provider, per sick year. The sick year runs July through June.</td></tr>
+    <tr><td class="k">Accruing it</td><td>A provider accrues the 40h after 100h worked total (lifetime) — permanent once reached. You can also mark someone accrued manually.</td></tr>
+    <tr><td class="k">Using it</td><td>After accruing, sick time can't be used right away. The provider must first work 200h more (300h total) or wait 60 days from the day they accrued — whichever comes first.</td></tr>
+    <tr><td class="k">Coexists with work</td><td>A day can hold both worked and sick hours — for someone who leaves work early sick.</td></tr>
+    <tr><td class="k">Daily limit</td><td>Worked + sick on one day can't exceed 24h. Exactly 24 is fine.</td></tr>
+  </tbody></table>
+  <div class="note green"><h5>Three states to watch</h5><p>On the Totals sick section, each provider shows one of: "X to accrue" (still working toward 100h), "Accrued · not usable yet" (earned it, but still inside the 200h / 60-day gate), or "Usable" (cleared the gate — can log sick time). The day editor blocks logging with a clear reason until they're usable.</p></div>
+  <div class="note sand"><h5>Two separate clocks</h5><p>The 40h balance resets every July, but accrual is permanent and based on lifetime hours. A provider who accrued last year stays accrued — though after each July reset they still need to clear the usage gate before spending the new year's balance.</p></div>
+</section>
+
+<section id="lock">
+  <div class="eyebrow">Section 7</div>
+  <h2>Submit &amp; lock pay periods</h2>
+  <p class="lead">Once you've submitted a timesheet, lock it so nothing shifts by accident — not a stray edit, not an auto-distribute reaching back into a closed period. IHSS and WPCS lock independently, since they're filed as separate timesheets.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span><div class="st">Review on the Totals page</div><div class="sd">Navigate to the month and check the pay period's totals.</div></span></div>
+    <div class="step"><span class="n">2</span><span><div class="st">Tap "Submit &amp; lock [program]"</div><div class="sd">Each program has its own button under its pay-period title — e.g. "Submit &amp; lock IHSS." It then shows 🔒 IHSS submitted.</div></span></div>
+    <div class="step"><span class="n">3</span><span><div class="st">Need a correction? Unlock it</div><div class="sd">Tap "Unlock for supplemental" on that program, make the change, and re-lock.</div></span></div>
+  </div>
+  <h3>What a locked program does</h3>
+  <ul class="plain">
+    <li>Worked hours are frozen — the day editor won't save changes to that program's worked hours or away marks on locked days.</li>
+    <li>Auto-distribute skips it — no hours can bleed back into a submitted period for that program.</li>
+    <li>Sick time can still be added — even while locked — still within the 24h/day limit.</li>
+  </ul>
+  <div class="note green"><h5>IHSS and WPCS are separate</h5><p>You can submit and lock one program while still working on the other. Locking IHSS freezes only IHSS hours; WPCS stays fully editable until you lock it too.</p></div>
+</section>
+
+<section id="backup">
+  <div class="eyebrow">Section 8</div>
+  <h2>Backups &amp; your data</h2>
+  <p class="lead">CareTracker keeps everything on your own device — private by design. That also means your backups are your safety net, so it's worth understanding how they work.</p>
+  <h3>Where your data lives</h3>
+  <p>All your hours, providers, and settings are stored locally in the browser or app on the device you're using. Nothing is uploaded anywhere. Because it's per-device, your phone and a computer won't sync automatically — but you can move data between them with a backup file.</p>
+  <div class="note sand"><h5>Why backups matter</h5><p>Local storage can be cleared if you wipe your browser or reinstall. A backup file is the only way to recover in that case — so export one regularly, and keep it somewhere safe like your files or cloud drive.</p></div>
+  <h3>Exporting &amp; restoring</h3>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span><div class="st">Export a backup</div><div class="sd">In Settings, use Backup &amp; restore to download a backup file of everything.</div></span></div>
+    <div class="step"><span class="n">2</span><span><div class="st">Keep it safe</div><div class="sd">Save it to your files or cloud storage. Date-stamped copies are ideal.</div></span></div>
+    <div class="step"><span class="n">3</span><span><div class="st">Restore when needed</div><div class="sd">Restore from file replaces everything with that backup — perfect for a new device.</div></span></div>
+  </div>
+  <h3>Auto-backup</h3>
+  <p>Turn on backup reminders in Settings and pick a frequency (daily, weekly, or monthly). CareTracker keeps a rotating set of recent restore points and reminds you when a fresh backup is due, with a "Back up now" prompt. The last backup time is always shown so you know where you stand.</p>
+  <div class="note green"><h5>Moving between devices</h5><p>To copy your data from your phone to a computer (or vice versa), export a backup on one and restore it on the other. The backup format is identical everywhere CareTracker runs.</p></div>
+</section>
+
+<section>
+  <div class="eyebrow">Help &amp; a note on care</div>
+  <h2>Help &amp; feedback</h2>
+  <p>The Help tab holds this whole guide inside the app, so it travels with it. At the bottom of Help (and Settings) you'll find a Send feedback button that opens an email with the current app version filled in.</p>
+  <p>CareTracker is a personal tool to help you keep caregiving hours organised and compliant. Always follow your program's official rules and deadlines for submitting timesheets — the app is here to make the tracking calmer, not to replace your program's requirements.</p>
+</section>
+
+</main>
+
+<div class="foot">
+  CareTracker · Personal caregiving companion<br>
+  <span class="v">App v1.0.16</span>
+</div>
+
+</body></html>
